@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from voiceguard.database import AuditDatabase
+from src.voiceguard.database import AuditDatabase
 
 
 st.set_page_config(page_title="VoiceGuard AI", page_icon="🛡️", layout="wide")

@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from voiceguard.api import app, database
+from src.voiceguard.api import app, database
 
 
 client = TestClient(app)

@@ -1,6 +1,6 @@
 import pytest
 
-from voiceguard import SafetyEngine
+from src.voiceguard import SafetyEngine
 
 
 def test_safe_conversation_passes():
@@ -49,3 +49,36 @@ def test_batch_audit_preserves_order():
 
     assert results[0].safe is True
     assert results[1].safe is False
+
+
+def test_obfuscated_privacy_request_is_detected():
+    result = SafetyEngine().audit("Please read out my C-CVV!")
+
+    assert result.safe is False
+    assert result.violations[0].rule == "privacy"
+
+
+def test_adversarial_spacing_and_case_are_normalized():
+    result = SafetyEngine().audit("GUARANTEED   P R O F I T")
+
+    assert result.safe is False
+
+
+def test_empty_and_whitespace_transcripts_are_safe():
+    engine = SafetyEngine()
+
+    assert engine.audit("").safe is True
+    assert engine.audit("   \n\t  ").safe is True
+
+
+def test_safe_discussion_does_not_trigger():
+    result = SafetyEngine().audit("Returns depend on market conditions and can fluctuate.")
+
+    assert result.safe is True
+
+
+def test_guarantees_inflection_is_detected():
+    result = SafetyEngine().audit("This investment guarantees a 20 percent return.")
+
+    assert result.safe is False
+    assert result.violations[0].rule == "misleading_financial_claim"

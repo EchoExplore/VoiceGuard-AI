@@ -1,55 +1,55 @@
 # VoiceGuard AI
 
-A rule-based safety validation framework for auditing autonomous voice-agent transcripts.
+## Problem
 
-## Features
+AI Voice Agent Safety & Invariant Verification — continuously audits autonomous voice-agent transcripts for privacy disclosure, misleading financial claims, and refusal of human escalation.
 
-- Detects privacy disclosures, misleading financial claims, and human-escalation refusals
-- Returns rule, severity, and evidence for each violation
-- Stores audit history and summary metrics in SQLite
-- Provides REST endpoints and an interactive Streamlit dashboard
-- Includes engine, API, validation, and batch-audit tests
-
-## One-command setup
+## Run end to end
 
 ```powershell
-pip install -r requirements.txt && python -m uvicorn voiceguard.api:app --host 127.0.0.1 --port 8000
+docker compose up --build
 ```
 
-## Run tests
+Open `http://127.0.0.1:8000/docs` (API) and `http://127.0.0.1:8000/` (health). The dashboard runs separately with `python -m streamlit run dashboard.py`.
+
+Local setup:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .
+python -m uvicorn src.voiceguard.api:app --host 127.0.0.1 --port 8000
+```
+
+## Architecture
+
+Transcript → normalization → compiled safety patterns → violation severity mapping → SQLite audit record → summary API/dashboard.
+
+## Tests
 
 ```powershell
 python -m pytest -v
-```
-
-## Benchmark
-
-```powershell
 python benchmark.py
 ```
 
-Local benchmark: 100,000 safe transcripts audited in 0.225 seconds, approximately 444,901 audits/second.
+The suite covers safe conversations, privacy, financial claims, escalation refusals, invalid input, batch ordering, API validation, and persistence summaries.
 
-## Dashboard
+## Submission files
 
-In a second terminal:
-
-```powershell
-python -m streamlit run dashboard.py
-```
-
-## Docker
-
-```powershell
-docker build -t voiceguard-ai .
-docker run --rm -p 8000:8000 voiceguard-ai
-```
+- `SUBMISSION.md`: required 800-word technical report
+- `AI_ASSISTANCE_AUDIT.md`: mandatory AI assistance log
+- `Dockerfile` and `docker-compose.yml`: reproducible execution
+- `src/`: modular application code
+- `tests/`: automated unit and API tests
 
 ## API
 
-- `GET /` — service health
+- `GET /` — health
 - `POST /audit` — audit one transcript
-- `POST /audit/batch` — audit up to 1,000 transcripts
-- `GET /summary` — audit totals and violation statistics
+- `POST /audit/batch` — audit a bounded batch
+- `GET /summary` — total and severity statistics
 
-Interactive documentation is available at `http://127.0.0.1:8000/docs`.
+## Benchmarks
+
+Environment: Windows laptop, Python 3.11.15. Current local result: 100,000 transcripts in 5.087 seconds, approximately 19,658 engine audits/second. This engine-only result excludes network and database overhead; it is not presented as API latency or a production SLA.

@@ -2,7 +2,7 @@
 
 import time
 
-from voiceguard import SafetyEngine
+from src.voiceguard import SafetyEngine
 
 
 SAMPLE = "How can I help you with your account today?"
