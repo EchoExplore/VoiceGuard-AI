@@ -1,10 +1,10 @@
 # Problem 4 – AI Voice Agent Safety & Invariant Verification
 
-**Candidate Name:** [FULL NAME]
+**Candidate Name:** [ARIJIT MAJUMDER]
 
-**Institution & Roll Identifier:** [COLLEGE NAME | ROLL NUMBER]
+**Institution & Roll Identifier:** [VIT VELLORE | 23BCT0021]
 
-**GitHub Repository Link:** [PUBLIC REPOSITORY URL]
+**GitHub Repository Link:** [https://github.com/EchoExplore/VoiceGuard-AI]
 
 **Target Commit Hash:** [EXACT 7–40 CHARACTER SHA AFTER FINAL SUBMISSION]
 
