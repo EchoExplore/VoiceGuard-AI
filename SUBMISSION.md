@@ -6,7 +6,10 @@
 
 **GitHub Repository Link:** [https://github.com/EchoExplore/VoiceGuard-AI]
 
-**Target Commit Hash:** [EXACT 7–40 CHARACTER SHA AFTER FINAL SUBMISSION]
+**Target Commit Hash:** 
+[git rev-parse HEAD
+git status
+git pushN]
 
 ## 1. Problem Definition
 
